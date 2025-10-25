@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Stress Relief Pets</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+    }
+    #imageContainer {
+      position: relative;
+      width: 90%;
+      height: 80%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+    }
+    #petImage {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 15px;
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+    }
+    #petImage.visible {
+      opacity: 1;
+    }
+    #loading {
+      position: absolute;
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    #animalType {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.9);
+      padding: 10px 30px;
+      border-radius: 25px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #667eea;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      z-index: 10;
+    }
+    #timer {
+      margin-top: 20px;
+      color: white;
+      font-size: 18px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 10px 20px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body>
+  <div id="animalType">🐾 Loading...</div>
+  <div id="imageContainer">
+    <div id="loading">Loading adorable pets...</div>
+    <img id="petImage" alt="Cute pet">
+  </div>
+  <div id="timer">Next image in: <span id="countdown">5</span>s</div>
+  
+  <script src="viewer.js"></script>
+</body>
+</html>
